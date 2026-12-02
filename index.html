@@ -1,6 +1,6 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
-<head>
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <title>HBD love</title>	    
     <link type="text/css" rel="stylesheet" href="./file/default.css">
@@ -55,8 +55,8 @@
             return false;
         }
 
-        var width = canvas.width();
-        var height = canvas.height();        
+        var width = canvas[0].width;
+        var height = canvas[0].height;        
         canvas.attr("width", width);
         canvas.attr("height", height);
 
@@ -104,8 +104,8 @@
         canvas.click(function(e) {
             playAudio();
             var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
+            x = (e.pageX - offset.left) * width / canvas.width();
+            y = (e.pageY - offset.top) * height / canvas.height();
             if (seed.hover(x, y)) {
                 hold = 0; 
                 canvas.unbind("click");
@@ -114,8 +114,8 @@
             }
         }).mousemove(function(e) {
             var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
+            x = (e.pageX - offset.left) * width / canvas.width();
+            y = (e.pageY - offset.top) * height / canvas.height();
             canvas.toggleClass('hand', seed.hover(x, y));
         });
 
